@@ -1,0 +1,126 @@
+body {
+    /* Nền chung */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 11pt;
+    margin: 0;
+    padding: 2em;
+    background-color: #f7f7f7; /* Màu nền xám nhạt */
+    /* Căn giữa toàn bộ nội dung trang */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Định dạng Tiêu đề và Văn bản */
+h1 {
+    color: #1a5e5e; /* Màu Teal đậm */
+    font-size: 2.2em;
+    text-align: center;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+/* Định dạng container chính cho cả hai trang */
+/* Tạo một vùng chứa giả định để căn giữa nội dung */
+body > * {
+    width: 100%;
+    max-width: 600px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    margin-top: 20px;
+}
+
+/* -------------------------------------------------------------------
+ * ĐỊNH DẠNG CHUNG CHO TRANG THANKS.JSP
+ * Sử dụng các selector đã có: label, span, p
+ * ------------------------------------------------------------------- */
+
+/* Căn giữa văn bản và tạo khoảng cách */
+p {
+    text-align: center;
+    margin-top: 20px;
+    color: #555;
+}
+
+/* Định dạng các cặp thông tin trong THANKS.JSP */
+/* Thiết lập để label và span nằm trên hai cột */
+label {
+    /* Đảm bảo label chiếm đủ không gian để căn lề trái thông tin */
+    display: block;
+    font-weight: bold;
+    color: #333;
+    width: auto; /* Xóa float:left và width:6em cũ */
+    text-align: center; /* Căn giữa label */
+    margin-bottom: 5px; /* Khoảng cách giữa label và value */
+    padding-right: 0;
+}
+
+/* Định dạng giá trị (value) */
+span {
+    display: block;
+    color: #008080; /* Màu Teal cho giá trị */
+    font-size: 1.1em;
+    font-weight: 500;
+    margin-bottom: 15px; /* Khoảng cách giữa các cặp thông tin */
+    text-align: center; /* Căn giữa giá trị */
+    /* Tạo một đường gạch nhẹ phía dưới mỗi giá trị (như một dòng phân cách) */
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #eee;
+}
+
+/* Xóa đường gạch dưới cho cặp thông tin cuối cùng (giả định) */
+/* Rất khó để chọn chính xác, nhưng áp dụng cho tất cả span sau label cuối */
+label:nth-last-of-type(1) + span {
+    border-bottom: none;
+}
+
+/* Định dạng nút Return */
+.return-btn, input[type="submit"] { /* Sử dụng cho cả hai trang */
+    background-color: #008080;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+    display: block; /* Thiết lập nút thành block */
+    margin-left: auto; /* Căn giữa nút */
+    margin-right: auto;
+}
+
+input[type="submit"]:hover {
+    background-color: #006666;
+}
+
+/* -------------------------------------------------------------------
+ * ĐỊNH DẠNG CỤ THỂ CHO FORM (INDEX.JSP)
+ * ------------------------------------------------------------------- */
+
+/* Căn chỉnh Input cho Form */
+input[type="text"], input[type="email"], input[type="date"], select {
+    width: 100%; /* Cho input chiếm hết chiều rộng container */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    margin-left: 0; /* Xóa margin-left cũ */
+    display: block;
+}
+
+/* Căn lề cho các trường trong form */
+form label {
+    text-align: left; /* Label trong form về lại căn trái */
+    margin-bottom: 5px;
+    font-size: 1em;
+}
+
+br {
+    clear: none;
+}
